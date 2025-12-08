@@ -2,7 +2,6 @@
 import { ValidationError } from "@/lib/error";
 import { z } from "zod";
 
-// URL validation function
 export const validateURL = (url: string): void => {
   if (!url || typeof url !== "string" || url.trim().length === 0) {
     throw new ValidationError("URL cannot be empty", {

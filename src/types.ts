@@ -22,6 +22,10 @@ export interface ScrapeResponse {
 export interface CrawlRequest {
   url: string;
   limit?: number; // TODO: default later (maybe to 3 or 5)
+  maxDepth?: number;
+  ignoreRobotsTxt?: boolean;
+  ignoreSitemap?: boolean;
+  allowExternalLinks?: boolean;
 }
 
 export interface CrawlResponse {

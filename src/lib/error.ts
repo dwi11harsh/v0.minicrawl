@@ -67,3 +67,18 @@ export class ValidationError extends Error {
     this.providedValue = options?.providedValue;
   }
 }
+
+export class RobotsTxtError extends Error {
+  constructor(
+    message: string,
+    options?: {
+      url?: string;
+      cause?: Error;
+    }
+  ) {
+    super(`${message}, url: ${options?.url}`, { cause: options?.cause });
+    Object.setPrototypeOf(this, new.target.prototype);
+    this.name = this.constructor.name;
+    this.cause = options?.cause;
+  }
+}
