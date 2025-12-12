@@ -1,0 +1,406 @@
+{
+  "info": {
+    "_postman_id": "firecrawl-api-collection",
+    "name": "Firecrawl API Collection",
+    "description": "Comprehensive collection for testing Firecrawl API endpoints including scrape, crawl, and status endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Check if the API server is running and healthy"
+          },
+          "response": []
+        },
+        {
+          "name": "V1 Ping",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/ping",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "ping"]
+            },
+            "description": "Check if the v1 API is alive"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for checking API health and status"
+    },
+    {
+      "name": "Scrape",
+      "item": [
+        {
+          "name": "Scrape - Basic (Markdown only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"formats\": [\"markdown\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/scrape",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "scrape"]
+            },
+            "description": "Scrape a single URL and return markdown format. This is the simplest scrape request."
+          },
+          "response": []
+        },
+        {
+          "name": "Scrape - HTML Format",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"formats\": [\"html\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/scrape",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "scrape"]
+            },
+            "description": "Scrape a URL and return HTML format"
+          },
+          "response": []
+        },
+        {
+          "name": "Scrape - Multiple Formats",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"formats\": [\"markdown\", \"html\", \"links\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/scrape",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "scrape"]
+            },
+            "description": "Scrape a URL and return multiple formats: markdown, HTML, and links"
+          },
+          "response": []
+        },
+        {
+          "name": "Scrape - With Screenshot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"formats\": [\"markdown\"],\n  \"screenshot\": true,\n  \"screenshotFullPage\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/scrape",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "scrape"]
+            },
+            "description": "Scrape a URL with screenshot capture (full page)"
+          },
+          "response": []
+        },
+        {
+          "name": "Scrape - With Playwright Engine",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"formats\": [\"markdown\"],\n  \"engine\": \"playwright\",\n  \"includeMarkdown\": true,\n  \"includeMetadata\": true,\n  \"includeLinks\": true,\n  \"includeSitemap\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/scrape",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "scrape"]
+            },
+            "description": "Scrape using Playwright engine (useful for JavaScript-heavy sites)"
+          },
+          "response": []
+        },
+        {
+          "name": "Scrape - Full Options",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"formats\": [\"markdown\", \"html\", \"links\"],\n  \"engine\": \"playwright\",\n  \"screenshot\": true,\n  \"screenshotFullPage\": true,\n  \"includeMarkdown\": true,\n  \"includeMetadata\": true,\n  \"includeLinks\": true,\n  \"includeSitemap\": true,\n  \"timeout\": 30000,\n  \"headers\": {\n    \"User-Agent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/scrape",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "scrape"]
+            },
+            "description": "Scrape with all available options enabled"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for scraping single URLs with various options"
+    },
+    {
+      "name": "Crawl",
+      "item": [
+        {
+          "name": "Crawl - Basic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"limit\": 10,\n  \"formats\": [\"markdown\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl"]
+            },
+            "description": "Start a basic crawl job with default settings"
+          },
+          "response": []
+        },
+        {
+          "name": "Crawl - With Custom Limit and Depth",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"limit\": 20,\n  \"maxDepth\": 3,\n  \"formats\": [\"markdown\", \"html\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl"]
+            },
+            "description": "Crawl with custom limit and max depth settings"
+          },
+          "response": []
+        },
+        {
+          "name": "Crawl - Allow External Links",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"limit\": 15,\n  \"formats\": [\"markdown\"],\n  \"onlySameDomain\": false,\n  \"allowExternalLinks\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl"]
+            },
+            "description": "Crawl allowing external links from different domains"
+          },
+          "response": []
+        },
+        {
+          "name": "Crawl - Ignore Robots.txt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"limit\": 15,\n  \"formats\": [\"markdown\"],\n  \"ignoreRobotsTxt\": true,\n  \"ignoreSiteMap\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl"]
+            },
+            "description": "Crawl while ignoring robots.txt restrictions (use with caution)"
+          },
+          "response": []
+        },
+        {
+          "name": "Crawl - With Scraper Options",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"limit\": 15,\n  \"formats\": [\"markdown\", \"html\", \"links\"],\n  \"maxDepth\": 3,\n  \"scraperOptions\": {\n    \"engine\": \"playwright\",\n    \"includeMarkdown\": true,\n    \"includeMetadata\": true,\n    \"includeLinks\": true,\n    \"includeScreenshot\": false,\n    \"fullPageScreenshot\": true,\n    \"includeSitemap\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl"]
+            },
+            "description": "Crawl with custom scraper options including engine selection"
+          },
+          "response": []
+        },
+        {
+          "name": "Crawl - Full Configuration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://example.com\",\n  \"limit\": 25,\n  \"maxDepth\": 4,\n  \"formats\": [\"markdown\", \"html\", \"links\"],\n  \"onlySameDomain\": true,\n  \"ignoreRobotsTxt\": false,\n  \"ignoreSiteMap\": false,\n  \"allowExternalLinks\": false,\n  \"scraperOptions\": {\n    \"engine\": \"playwright\",\n    \"includeMarkdown\": true,\n    \"includeMetadata\": true,\n    \"includeLinks\": true,\n    \"includeScreenshot\": true,\n    \"fullPageScreenshot\": true,\n    \"includeSitemap\": true\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl"]
+            },
+            "description": "Crawl with all available options configured"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for crawling multiple URLs with various configuration options"
+    },
+    {
+      "name": "Crawl Status",
+      "item": [
+        {
+          "name": "Get Crawl Status",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 202\", function () {",
+                  "    pm.response.to.have.status(202);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has success field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('success');",
+                  "});",
+                  "",
+                  "pm.test(\"Response has status field\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('status');",
+                  "});",
+                  "",
+                  "// Save jobId if it's a new job",
+                  "if (pm.response.json().status === 'scraping' || pm.response.json().status === 'completed') {",
+                  "    pm.environment.set('lastJobId', pm.request.url.variables.get('jobId'));",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl/{{jobId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl", "{{jobId}}"]
+            },
+            "description": "Get the status of a crawl job. Replace {{jobId}} with the job ID returned from the crawl endpoint.\n\n**Status values:**\n- `scraping`: Job is in progress\n- `completed`: Job has finished successfully\n- `failed`: Job encountered an error\n\n**Response fields:**\n- `status`: Current job status\n- `completed`: Number of URLs completed\n- `total`: Total number of URLs to scrape\n- `data`: Array of scraped documents (only when status is 'completed')\n- `failedUrls`: Array of URLs that failed to scrape\n- `error`: Error message (only when status is 'failed')"
+          },
+          "response": []
+        },
+        {
+          "name": "Get Crawl Status - Example Job ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/v1/crawl/00000000-0000-0000-0000-000000000000",
+              "host": ["{{baseUrl}}"],
+              "path": ["v1", "crawl", "00000000-0000-0000-0000-000000000000"]
+            },
+            "description": "Example request with a placeholder job ID. Replace with an actual job ID from a crawl request."
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints for checking the status of crawl jobs"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3002",
+      "type": "string"
+    },
+    {
+      "key": "jobId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
