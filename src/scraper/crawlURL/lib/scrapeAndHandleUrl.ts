@@ -1,6 +1,7 @@
 import logger from "@/lib/logger";
 import { scrapeURL } from "@/scraper/scrapeURL";
 import { Document, FailedUrl, ScrapeOptions, UrlWithDepth } from "@/types";
+import { checkUrlAllowedByRobots } from "./checkUrlAllowedByRobots";
 import { extractAndQueueLinks } from "./extractAndQueueLinks";
 
 export const scrapeAndHandleUrl = async (
@@ -8,6 +9,8 @@ export const scrapeAndHandleUrl = async (
   currentDepth: number,
   maxDepth: number,
   onlySameDomain: boolean,
+  allowExternalLinks: boolean,
+  ignoreRobotsTxt: boolean,
   baseDomain: string,
   visited: Set<string>,
   urlLeftToScrape: UrlWithDepth[],
@@ -15,6 +18,13 @@ export const scrapeAndHandleUrl = async (
   failedUrls: FailedUrl[],
   scraperOptions: ScrapeOptions
 ): Promise<void> => {
+  const isAllowed = await checkUrlAllowedByRobots(url, ignoreRobotsTxt);
+  if (!isAllowed) {
+    logger.error(`URL blocked by robots.txt: ${url}`);
+    failedUrls.push({ url: url, error: "Blocked by robots.txt" });
+    return;
+  }
+
   try {
     const document = await scrapeURL(
       url,
@@ -34,6 +44,7 @@ export const scrapeAndHandleUrl = async (
         currentDepth,
         maxDepth,
         onlySameDomain,
+        allowExternalLinks,
         baseDomain,
         visited,
         urlLeftToScrape

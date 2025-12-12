@@ -11,6 +11,9 @@ export const CrawlUrl = async (
   limit: number = 15,
   onlySameDomain: boolean = true,
   maxDepth: number = 5,
+  ignoreRobotsTxt: boolean = false,
+  ignoreSiteMap: boolean = false,
+  allowExternalLinks: boolean = false,
   scraperOptions: ScrapeOptions = {
     engine: "fetch",
     includeMarkdown: true,
@@ -28,7 +31,8 @@ export const CrawlUrl = async (
   const baseDomain = await setupBaseDomainAndSitemap(
     normalizedStartURL,
     startURL,
-    urlLeftToScrape
+    urlLeftToScrape,
+    ignoreSiteMap
   );
 
   for (let currDepth = 0; currDepth < maxDepth; currDepth++) {
@@ -46,6 +50,8 @@ export const CrawlUrl = async (
       currDepth,
       maxDepth,
       onlySameDomain,
+      allowExternalLinks,
+      ignoreRobotsTxt,
       baseDomain,
       visited,
       urlLeftToScrape,

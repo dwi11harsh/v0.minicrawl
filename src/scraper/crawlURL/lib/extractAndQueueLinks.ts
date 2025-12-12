@@ -6,6 +6,7 @@ export const extractAndQueueLinks = (
   currentDepth: number,
   maxDepth: number,
   onlySameDomain: boolean,
+  allowExternalLinks: boolean,
   baseDomain: string,
   visited: Set<string>,
   urlLeftToScrape: UrlWithDepth[]
@@ -19,20 +20,22 @@ export const extractAndQueueLinks = (
   for (const link of links) {
     try {
       const linkObj = new URL(link);
-      const isSameDomain = onlySameDomain
-        ? linkObj.hostname === baseDomain
+      const isSameDomain = linkObj.hostname === baseDomain;
+      const domainAllowed = allowExternalLinks
+        ? true
+        : onlySameDomain
+        ? isSameDomain
         : true;
       const isNotVisited = !visited.has(link);
       const isNotInQueue = !urlLeftToScrape.some((item) => item.url === link);
 
-      if (isSameDomain && isNotVisited && isNotInQueue) {
+      if (domainAllowed && isNotVisited && isNotInQueue) {
         urlLeftToScrape.push({
           url: link,
           depth: currentDepth + 1,
         });
       }
     } catch {
-      // Invalid URL, skip
     }
   }
 };
