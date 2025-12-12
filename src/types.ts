@@ -1,3 +1,5 @@
+import { Engine } from "@/scraper/scrapeURL/engines";
+
 export interface Document {
   url: string;
   html?: string;
@@ -41,4 +43,38 @@ export interface Metadata {
   images?: string[];
   language?: string;
   keywords?: string[];
+}
+
+export interface FailedUrl {
+  url: string;
+  error?: string;
+}
+
+export interface UrlWithDepth {
+  url: string;
+  depth: number;
+}
+
+export interface ScrapeOptions {
+  engine?: Engine;
+  includeMarkdown?: boolean;
+  includeMetadata?: boolean;
+  includeLinks?: boolean;
+  includeScreenshot?: boolean;
+  fullPageScreenshot?: boolean;
+  includeSitemap?: boolean;
+}
+
+export interface CrawlResult {
+  results: Document[];
+  failedUrls: FailedUrl[];
+  visited: number;
+  total: number;
+}
+
+export interface CrawlDataStructures {
+  visited: Set<string>;
+  urlLeftToScrape: UrlWithDepth[];
+  results: Document[];
+  failedUrls: FailedUrl[];
 }
