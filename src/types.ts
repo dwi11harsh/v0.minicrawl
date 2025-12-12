@@ -5,6 +5,7 @@ export interface Document {
   links?: string[];
   metadata?: Metadata;
   screenshot?: string;
+  siteMap?: string[];
 }
 
 export interface ScrapeRequest {
@@ -21,7 +22,7 @@ export interface ScrapeResponse {
 
 export interface CrawlRequest {
   url: string;
-  limit?: number; // TODO: default later (maybe to 3 or 5)
+  limit?: number;
   maxDepth?: number;
   ignoreRobotsTxt?: boolean;
   ignoreSitemap?: boolean;
