@@ -28,12 +28,13 @@ export const scrapeAndHandleUrl = async (
   try {
     const document = await scrapeURL(
       url,
-      scraperOptions.engine,
-      scraperOptions.includeMarkdown,
-      scraperOptions.includeMetadata,
-      scraperOptions.includeLinks,
-      scraperOptions.includeScreenshot,
-      scraperOptions.fullPageScreenshot
+      scraperOptions.engine!,
+      scraperOptions.includeMarkdown!,
+      scraperOptions.includeMetadata!,
+      scraperOptions.includeLinks!,
+      scraperOptions.includeScreenshot!,
+      scraperOptions.fullPageScreenshot!,
+      scraperOptions.includeSitemap!
     );
 
     results.push(document);
@@ -55,4 +56,3 @@ export const scrapeAndHandleUrl = async (
     failedUrls.push({ url: url, error: e.message });
   }
 };
-

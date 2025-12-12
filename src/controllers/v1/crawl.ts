@@ -2,7 +2,7 @@ import { ScrapeError, TimeoutError, ValidationError } from "@/lib/error";
 import { createJob } from "@/lib/job-store";
 import logger from "@/lib/logger";
 import { crawlRequestSchema } from "@/lib/validateURL";
-import { crawlURL } from "@/scraper/scrapeURL";
+import { CrawlUrl } from "@/scraper/crawlURL";
 import { Request, Response } from "express";
 import { z } from "zod";
 
@@ -17,8 +17,13 @@ export const crawlController = async (
 
     const url = validateReqBody.url;
     const limit = validateReqBody.limit;
-    const formats = validateReqBody.formats ?? ["markdown"];
+    const formats = validateReqBody.formats;
     const onlySameDomain = validateReqBody.onlySameDomain;
+    const maxDepth = validateReqBody.maxDepth;
+    const ignoreRobotsTxt = validateReqBody.ignoreRobotsTxt;
+    const ignoreSiteMap = validateReqBody.ignoreSiteMap;
+    const allowExternalLinks = validateReqBody.allowExternalLinks;
+    const scraperOptions = validateReqBody.scraperOptions;
 
     const newJobId = createJob(url, limit, formats);
 
@@ -31,7 +36,17 @@ export const crawlController = async (
     logger.info("starting crawl process with id: ", newJobId);
     setImmediate(async () => {
       try {
-        await crawlURL(url, limit, newJobId, onlySameDomain);
+        await CrawlUrl(
+          url,
+          limit,
+          onlySameDomain,
+          maxDepth,
+          ignoreRobotsTxt,
+          ignoreSiteMap,
+          allowExternalLinks,
+          scraperOptions,
+          newJobId
+        );
       } catch (e) {
         logger.error("background crawl error: ", e);
       }

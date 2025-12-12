@@ -69,12 +69,16 @@ const urlSchema = z
 
 export const scrapeRequestSchema = z.object({
   url: urlSchema,
-  formats: z.array(z.enum(["markdown", "html", "links"])).optional(),
+  formats: z.array(z.enum(["markdown", "html", "links"])).default(["markdown"]),
   headers: z.record(z.string(), z.string()).optional(),
   timeout: z.number().optional(),
-  engine: z.enum(["playwright", "fetch"]).optional(),
-  screenshot: z.boolean().optional(),
-  screenshotFullPage: z.boolean().optional(),
+  engine: z.enum(["playwright", "fetch"]).default("fetch"),
+  screenshot: z.boolean().default(false),
+  screenshotFullPage: z.boolean().default(true),
+  includeMarkdown: z.boolean().default(true),
+  includeMetadata: z.boolean().default(true),
+  includeLinks: z.boolean().default(false),
+  includeSitemap: z.boolean().default(false),
 });
 
 export const crawlRequestSchema = z.object({
@@ -83,7 +87,36 @@ export const crawlRequestSchema = z.object({
     .number()
     .nonnegative()
     .min(1, "call scrape endpoint for this usecase")
-    .max(50, "too high to crawl with depth more than 10"),
-  formats: z.array(z.enum(["markdown", "html", "links"])).optional(),
-  onlySameDomain: z.boolean().optional().default(false),
+    .max(50, "contact developers to increase limit")
+    .default(15),
+  formats: z.array(z.enum(["markdown", "html", "links"])).default(["markdown"]),
+  onlySameDomain: z.boolean().default(true),
+  maxDepth: z
+    .number()
+    .nonnegative()
+    .min(1)
+    .max(5, "contact developers to increase limit")
+    .default(5),
+  ignoreRobotsTxt: z.boolean().default(false),
+  ignoreSiteMap: z.boolean().default(false),
+  allowExternalLinks: z.boolean().default(false),
+  scraperOptions: z
+    .object({
+      engine: z.enum(["playwright", "fetch"]).default("fetch"),
+      includeMarkdown: z.boolean().default(true),
+      includeMetadata: z.boolean().default(true),
+      includeLinks: z.boolean().default(true),
+      includeScreenshot: z.boolean().default(false),
+      fullPageScreenshot: z.boolean().default(true),
+      includeSitemap: z.boolean().default(false),
+    })
+    .default({
+      engine: "fetch",
+      includeMarkdown: true,
+      includeMetadata: true,
+      includeLinks: true,
+      includeScreenshot: false,
+      fullPageScreenshot: true,
+      includeSitemap: false,
+    }),
 });

@@ -17,12 +17,25 @@ export const scrapeController = async (
 
     const validateURL = scrapeRequestSchema.parse(req.body);
     const url = validateURL.url;
-    const formats = validateURL.formats ?? ["markdown"];
-    const screenshot: boolean | undefined = validateURL.screenshot;
-    const screenshotFullPage: boolean | undefined =
-      validateURL.screenshotFullPage;
+    const formats = validateURL.formats;
+    const screenshot = validateURL.screenshot;
+    const screenshotFullPage = validateURL.screenshotFullPage;
+    const engine = validateURL.engine;
+    const includeMarkdown = validateURL.includeMarkdown;
+    const includeMetadata = validateURL.includeMetadata;
+    const includeLinks = validateURL.includeLinks;
+    const includeSitemap = validateURL.includeSitemap;
 
-    const document = await scrapeURL(url, validateURL.engine);
+    const document = await scrapeURL(
+      url,
+      engine,
+      includeMarkdown,
+      includeMetadata,
+      includeLinks,
+      screenshot,
+      screenshotFullPage,
+      includeSitemap
+    );
 
     // response data based on requested formats
     const responseData: ScrapeResponse["data"] = {
